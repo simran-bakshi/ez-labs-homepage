@@ -1,0 +1,81 @@
+{
+	"info": {
+		"_postman_id": "c8dd4802-d111-4373-9613-86392a8cbaa2",
+		"name": "EZ Labs API Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48102464",
+		"_collection_link": "https://kaurbakshisimran-5082929.postman.co/workspace/Simran-Kaur-Bakshi's-Workspace~fd62bee5-6060-459c-8e0f-796e294588a7/collection/48102464-c8dd4802-d111-4373-9613-86392a8cbaa2?action=share&source=collection_link&creator=48102464"
+	},
+	"item": [
+		{
+			"name": "Submit Contact Form",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response has contact data\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.data).to.have.property('id');\r",
+							"    pm.expect(jsonData.data).to.have.property('name');\r",
+							"    pm.expect(jsonData.data).to.have.property('email');\r",
+							"    pm.expect(jsonData.data).to.have.property('phone');\r",
+							"    pm.expect(jsonData.data).to.have.property('message');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is reasonable\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(5000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response has success message\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property('message');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"Test User\",\r\n    \"email\": \"testuser@gmail.com\",\r\n    \"phone\": \"9087654321\",\r\n    \"message\": \"This is a test message from Postman\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+					"protocol": "https",
+					"host": [
+						"vernanbackend",
+						"ezlab",
+						"in"
+					],
+					"path": [
+						"api",
+						"contact-us",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
